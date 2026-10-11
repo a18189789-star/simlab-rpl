@@ -23,13 +23,27 @@ class BarangController extends Controller
     // Menampilkan formulir input barang baru
     public function create()
     {
-        return view('barang.create');
+        $kategoris = Kategori::all();
+        return view('barang.create', compact('kategoris'));
     }
 
     // Memvalidasi input lalu menyimpan ke MySQL
     public function store(Request $request)
     {
-        // Logika simpan akan dibuat di tahap selanjutnya
+        $validated = $request->validate([
+            'kategori_id' => 'required',
+            'kode_barang' => 'required|max:20|unique:barangs',
+            'nama_barang' => 'required|max:150',
+            'spesifikasi' => 'nullable',
+            'stok' => 'required|numeric|min:0',
+            'kondisi' => 'required|in:Baik,Rusak Ringan,Rusak Berat',
+            'status' => 'required|in:Tersedia,Dipinjam,Maintenance',
+        ]);
+
+        Barang::create($validated);
+        
+        // Setelah berhasil, arahkan kembali ke halaman index
+        return redirect()->route('barang.index')->with('success', 'Barang berhasil ditambahkan!');
     }
 
     // Menampilkan formulir ubah data
