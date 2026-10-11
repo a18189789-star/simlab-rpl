@@ -42,7 +42,13 @@
                         </td>
                         <td class="py-2 px-4 border-b text-sm text-center">
                             <a href="{{ route('barang.edit', $barang->id) }}" class="text-yellow-600 hover:underline mr-2">Edit</a>
-                            <a href="#" class="text-red-600 hover:underline">Hapus</a>
+                            
+                            <!-- Form khusus untuk fitur hapus agar aman -->
+                            <form action="{{ route('barang.destroy', $barang->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-600 hover:underline">Hapus</button>
+                            </form>
                         </td>
                     </tr>
                     @empty

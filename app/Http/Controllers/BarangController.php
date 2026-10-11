@@ -79,6 +79,8 @@ class BarangController extends Controller
     // Menghapus data barang
     public function destroy(Barang $barang)
     {
-        // Logika hapus akan dibuat di tahap selanjutnya
+        $barang->delete();
+        
+        return redirect()->route('barang.index')->with('success', 'Data barang berhasil dihapus!');
     }
 }
