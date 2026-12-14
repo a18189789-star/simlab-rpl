@@ -39,7 +39,7 @@ class BarangController extends Controller
         return view('barang.index', compact('barangs'));
     }
 
-    // Menampilkan formulir tambah barang
+    
     public function create()
     {
         $kategoris = Kategori::all();
@@ -47,7 +47,7 @@ class BarangController extends Controller
         return view('barang.create', compact('kategoris'));
     }
 
-    // Memvalidasi dan menyimpan barang
+    
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -93,7 +93,7 @@ class BarangController extends Controller
             ->with('success', 'Barang berhasil ditambahkan!');
     }
 
-    // Menampilkan formulir edit
+    
     public function edit(Barang $barang)
     {
         $kategoris = Kategori::all();
@@ -104,7 +104,7 @@ class BarangController extends Controller
         ));
     }
 
-    // Memvalidasi dan memperbarui barang
+    
     public function update(Request $request, Barang $barang)
     {
         $validated = $request->validate([
@@ -151,7 +151,7 @@ class BarangController extends Controller
             ->with('success', 'Data barang berhasil diperbarui!');
     }
 
-    // Menghapus barang
+    
     public function destroy(Barang $barang)
     {
         $barang->delete();
