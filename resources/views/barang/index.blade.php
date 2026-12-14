@@ -22,6 +22,7 @@
             <table class="min-w-full bg-white border border-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
+                        <th class="py-2 px-4 border-b text-left text-sm font-semibold text-gray-700">Foto</th>
                         <th class="py-2 px-4 border-b text-left text-sm font-semibold text-gray-700">Kode</th>
                         <th class="py-2 px-4 border-b text-left text-sm font-semibold text-gray-700">Nama Barang</th>
                         <th class="py-2 px-4 border-b text-left text-sm font-semibold text-gray-700">Kategori</th>
@@ -33,6 +34,13 @@
                 <tbody>
                     @forelse ($barangs as $barang)
                     <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-4 border-b text-sm">
+                            @if ($barang->foto)
+                                <img src="{{ asset('storage/' . $barang->foto) }}" alt="Foto {{ $barang->nama_barang }}" class="h-12 w-12 object-cover rounded border">
+                            @else
+                                <span class="text-gray-400">-</span>
+                            @endif
+                        </td>
                         <td class="py-2 px-4 border-b text-sm">{{ $barang->kode_barang }}</td>
                         <td class="py-2 px-4 border-b text-sm font-medium">{{ $barang->nama_barang }}</td>
                         <td class="py-2 px-4 border-b text-sm">{{ $barang->kategori->nama_kategori ?? '-' }}</td>
@@ -53,7 +61,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="py-4 text-center text-gray-500">Belum ada data barang.</td>
+                        <td colspan="7" class="py-4 text-center text-gray-500">Belum ada data barang.</td>
                     </tr>
                     @endforelse
                 </tbody>

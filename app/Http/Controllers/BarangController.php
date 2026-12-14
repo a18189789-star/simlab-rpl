@@ -1,10 +1,12 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use App\Models\Barang;
 use App\Models\Kategori;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class BarangController extends Controller
 {
@@ -39,7 +41,6 @@ class BarangController extends Controller
         return view('barang.index', compact('barangs'));
     }
 
-    
     public function create()
     {
         $kategoris = Kategori::all();
@@ -47,7 +48,6 @@ class BarangController extends Controller
         return view('barang.create', compact('kategoris'));
     }
 
-    
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -71,6 +71,12 @@ class BarangController extends Controller
                 'nullable',
                 'string',
             ],
+            'foto' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+            ],
             'stok' => [
                 'required',
                 'integer',
@@ -86,6 +92,10 @@ class BarangController extends Controller
             ],
         ]);
 
+        if ($request->hasFile('foto')) {
+            $validated['foto'] = $request->file('foto')->store('barangs', 'public');
+        }
+
         Barang::create($validated);
 
         return redirect()
@@ -93,7 +103,6 @@ class BarangController extends Controller
             ->with('success', 'Barang berhasil ditambahkan!');
     }
 
-    
     public function edit(Barang $barang)
     {
         $kategoris = Kategori::all();
@@ -104,7 +113,6 @@ class BarangController extends Controller
         ));
     }
 
-    
     public function update(Request $request, Barang $barang)
     {
         $validated = $request->validate([
@@ -129,6 +137,12 @@ class BarangController extends Controller
                 'nullable',
                 'string',
             ],
+            'foto' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+            ],
             'stok' => [
                 'required',
                 'integer',
@@ -144,6 +158,14 @@ class BarangController extends Controller
             ],
         ]);
 
+        if ($request->hasFile('foto')) {
+            if ($barang->foto) {
+                Storage::disk('public')->delete($barang->foto);
+            }
+
+            $validated['foto'] = $request->file('foto')->store('barangs', 'public');
+        }
+
         $barang->update($validated);
 
         return redirect()
@@ -151,9 +173,12 @@ class BarangController extends Controller
             ->with('success', 'Data barang berhasil diperbarui!');
     }
 
-    
     public function destroy(Barang $barang)
     {
+        if ($barang->foto) {
+            Storage::disk('public')->delete($barang->foto);
+        }
+
         $barang->delete();
 
         return redirect()
