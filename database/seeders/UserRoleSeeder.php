@@ -11,29 +11,32 @@ class UserRoleSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@simlab.test'],
+            ['email' => 'laboran@simlab.test'],
             [
-                'name' => 'Kepala Lab',
+                'nis_nip' => 'NIP-19880101',
+                'name' => 'Laboran RPL',
                 'password' => Hash::make('password'),
-                'role' => 'admin',
+                'role' => 'laboran',
             ]
         );
 
         User::updateOrCreate(
-            ['email' => 'petugas@simlab.test'],
+            ['email' => 'siswa1@simlab.test'],
             [
-                'name' => 'Asisten Lab',
+                'nis_nip' => 'NIS-2026001',
+                'name' => 'Siswa RPL 1',
                 'password' => Hash::make('password'),
-                'role' => 'petugas',
+                'role' => 'siswa',
             ]
         );
 
         User::updateOrCreate(
-            ['email' => 'siswa@simlab.test'],
+            ['email' => 'siswa2@simlab.test'],
             [
-                'name' => 'Siswa RPL',
+                'nis_nip' => 'NIS-2026002',
+                'name' => 'Siswa RPL 2',
                 'password' => Hash::make('password'),
-                'role' => 'user',
+                'role' => 'siswa',
             ]
         );
     }

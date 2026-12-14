@@ -9,14 +9,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->enum('role', ['admin', 'petugas', 'user'])->default('user')->after('email');
+            $table->string('nis_nip', 25)->unique()->after('id');
+            $table->enum('role', ['laboran', 'siswa'])->default('siswa')->after('email');
         });
     }
 
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('role');
+            $table->dropColumn(['nis_nip', 'role']);
         });
     }
 };
